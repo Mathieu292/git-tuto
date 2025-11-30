@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compteur</title>
+    <style>
+        .white{
+            color: #000;
+            background-color: #fff;
+        }
+        .black{
+            color: #fff;
+            background-color: #000;
+        }
+        h1{
+            text-align: center;
+            font-size: 30px;
+            font-family: Arial, Helvetica, sans-serif;
+            /*color: rgba(255,255,255,0.6);*/
+        }
+        .principle{
+            position: fixed;
+            display: flex;
+            /*justify-content: center;*/
+            left: 14.7cm;
+            top: 7cm;
+            z-index: 2;
+        }
+        .principle button{
+
+            margin: 20px;
+            font-size: 30px;
+            border: none;
+            border-radius: 5px;
+            color: azure;
+            background-color: #000;
+            transition: transform 2s;
+        }
+        .content{
+            position: absolute;
+            z-index: 2;
+            left: 17cm;
+            margin-top:1.5cm;
+            font-size: 50px;
+        }
+        .void{
+            position: absolute;
+            left: 13cm;
+            bottom: 11cm;
+            width: 400px;
+            height: 400px;
+            background-color:#f0f; 
+            border-radius: 10px;   
+        }
+        .principle button:hover{
+            transform: translateY(-2px) scale(1.2);
+        }
+    </style>
+</head>
+<body class="black white">
+    <h1>Compteur</h1>
+    <span class="content" >0</span>
+    <main class="principle">
+       <button class="btn1">+</button>
+       <button class="btn2">-</button>
+       <button class="btn3">Reset</button>
+    </main>
+    <div class="void"></div>
+    <button class="btn">Switch</button>
+    <script>
+        //logique de base du compteur JavaScript.
+        let compteur=0
+        
+        let c=document.querySelector(".content")
+        let b1=document.querySelector(".btn1")
+        let b2=document.querySelector(".btn2")
+        let b3=document.querySelector(".btn3")
+/*
+        function Add(){
+            compteur++
+            c.innerHTML=compteur
+        }
+        
+
+        function Sub(){
+            compteur--
+            return c.innerHTML=compteur
+        }*/
+        
+        b1.addEventListener("click",()=>{
+            compteur++
+            return c.innerHTML=compteur
+        })
+
+        b2.addEventListener("click",()=>{
+            if(compteur == 0){
+                c.innerHTML = compteur
+            }else{
+            compteur--
+            return c.innerHTML=compteur
+            }
+        })
+
+        b3.addEventListener("click",()=>{
+            compteur=0
+            return c.innerHTML=compteur
+        })
+
+        //mode dark
+        bd=document.querySelector("body")
+        black=document.querySelector(".black")
+        white=document.querySelector(".white")
+        bt=document.querySelector(".btn")
+        
+        bt.addEventListener("click",()=>{
+            if(black){
+                bd.classList.toggle(white)
+            }
+            else if(white){
+                bd.classList.toggle(black)
+        }
+    }
+)
+    </script>
+</body>
+</html>
